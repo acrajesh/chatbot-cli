@@ -31,7 +31,29 @@ python chatbot_cli.py --backend hf --model mistralai/Mistral-7B-Instruct-v0.1
 
 ## Environment Variables
 
-Set the following environment variables before running:
+The chatbot requires API keys to access language model providers. You can set these up in two ways:
 
-- For OpenAI: `OPENAI_API_KEY`
-- For Hugging Face: `HUGGINGFACEHUB_API_TOKEN`
+### Option 1: Using a .env file (recommended)
+
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit the `.env` file and add your API keys:
+   ```
+   OPENAI_API_KEY=your_openai_api_key_here
+   HUGGINGFACEHUB_API_TOKEN=your_huggingface_token_here
+   ```
+
+### Option 2: Setting environment variables directly
+
+```bash
+# For OpenAI
+export OPENAI_API_KEY=your_openai_api_key_here
+
+# For Hugging Face
+export HUGGINGFACEHUB_API_TOKEN=your_huggingface_token_here
+```
+
+**Security Note:** Never commit your API keys to version control. The `.env` file is included in `.gitignore` to prevent accidental commits.

@@ -1,21 +1,35 @@
-import os, argparse
+import os
+import argparse
+import sys
+from dotenv import load_dotenv
 from langchain.chains import ConversationChain
 from langchain.memory import ConversationBufferMemory
 from langchain.prompts import PromptTemplate
 from langchain_community.chat_message_histories import FileChatMessageHistory
+
+# Load environment variables from .env file if it exists
+load_dotenv()
 
 def build_llm(backend: str, model: str):
     if backend == "openai":
         from langchain_openai import ChatOpenAI
         api_key = os.environ.get("OPENAI_API_KEY")
         if not api_key:
-            raise RuntimeError("Set OPENAI_API_KEY env var.")
+            print("Error: OPENAI_API_KEY environment variable not found.")
+            print("Please set your OpenAI API key using one of these methods:")
+            print("1. Create a .env file with: OPENAI_API_KEY=your_api_key")
+            print("2. Set the environment variable: export OPENAI_API_KEY=your_api_key")
+            sys.exit(1)
         return ChatOpenAI(model=model, temperature=0.7)
     elif backend == "hf":
         from langchain_huggingface import HuggingFaceHub
         token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
         if not token:
-            raise RuntimeError("Set HUGGINGFACEHUB_API_TOKEN env var.")
+            print("Error: HUGGINGFACEHUB_API_TOKEN environment variable not found.")
+            print("Please set your Hugging Face API token using one of these methods:")
+            print("1. Create a .env file with: HUGGINGFACEHUB_API_TOKEN=your_token")
+            print("2. Set the environment variable: export HUGGINGFACEHUB_API_TOKEN=your_token")
+            sys.exit(1)
         return HuggingFaceHub(
             repo_id=model,
             model_kwargs={"temperature": 0.7, "max_length": 512}
